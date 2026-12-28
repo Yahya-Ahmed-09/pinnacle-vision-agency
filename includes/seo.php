@@ -33,8 +33,16 @@ function seo(array $page, ?array $entry, string $slug): array
     $title       = $page['title'];
     $description = $page['description'];
 
+    $type = match ($file) {
+        'article.php' => 'article',
+        'service.php' => 'service',
+        default       => 'project',
+    };
+    if ($entry && $type === 'service') {
+        $key = service_url($slug); // services/seo
+    }
+
     if ($entry) {
-        $type = $file === 'article.php' ? 'article' : 'project';
         $values = [];
         foreach ($entry as $name => $value) {
             if (is_string($value)) {
@@ -50,6 +58,9 @@ function seo(array $page, ?array $entry, string $slug): array
     }
 
     $image = $entry['cover'] ?? $seo['share_image'];
+    if (!is_file(__DIR__ . "/../assets/images/$image.jpg")) {
+        $image = $seo['share_image']; // cover not uploaded yet
+    }
     $path  = "assets/images/$image.jpg";
     $size  = @getimagesize(__DIR__ . "/../$path");
 
@@ -61,6 +72,7 @@ function seo(array $page, ?array $entry, string $slug): array
         'width'       => $size[0] ?? 0,
         'height'      => $size[1] ?? 0,
         'type'        => $file === 'article.php' ? 'article' : 'website',
+        'kind'        => $entry ? $type : null, // article, service or project
         'index'       => $found && $seo['allow_indexing'],
         'found'       => $found,
     ];
@@ -81,7 +93,7 @@ function seo_schema(array $meta, ?array $entry): string
         'sameAs'    => array_values(site('social')),
     ];
     if (site('logo')) {
-        $brand['logo'] = site_url() . '/' . site('logo');
+        $brand['logo'] = site_url() . '/' . (site('logo_light') ?: site('logo')); // Google shows logos on white
     }
     $graph = [
         $brand,
@@ -89,8 +101,9 @@ function seo_schema(array $meta, ?array $entry): string
     ];
 
     if ($entry) {
-        $isArticle = $meta['type'] === 'article';
-        $parent = $isArticle ? 'journal.php' : 'work.php';
+        $kind = $meta['kind'] ?? 'project';
+        $isArticle = $kind === 'article';
+        $parent = ['article' => 'journal.php', 'service' => 'services.php'][$kind] ?? 'work.php';
         $crumb = fn (int $position, string $name, string $url) => ['@type' => 'ListItem', 'position' => $position, 'name' => $name, 'item' => $url];
 
         $graph[] = [
@@ -101,15 +114,36 @@ function seo_schema(array $meta, ?array $entry): string
                 $crumb(3, $entry['title'], $meta['url']),
             ],
         ];
-        $item = [
-            '@type'            => $isArticle ? 'BlogPosting' : 'CreativeWork',
-            'headline'         => $entry['title'],
-            'description'      => $entry['summary'],
-            'url'              => $meta['url'],
-            'mainEntityOfPage' => $meta['url'],
-            'author'           => ['@id' => "$home#organization"],
-            'publisher'        => ['@id' => "$home#organization"],
-        ];
+        if ($kind === 'service') {
+            // A service page: the service, its price range in USD, and its questions and answers
+            $item = [
+                '@type'       => 'Service',
+                'name'        => $entry['title'],
+                'serviceType' => $entry['title'],
+                'description' => $entry['summary'],
+                'url'         => $meta['url'],
+                'provider'    => ['@id' => "$home#organization"],
+                'areaServed'  => ['@type' => 'Country', 'name' => 'United States'],
+            ];
+            if (!empty($entry['prices'])) {
+                $item['offers'] = [
+                    '@type'         => 'AggregateOffer',
+                    'priceCurrency' => 'USD',
+                    'lowPrice'      => min($entry['prices']),
+                    'highPrice'     => max($entry['prices']),
+                ];
+            }
+        } else {
+            $item = [
+                '@type'            => $isArticle ? 'BlogPosting' : 'CreativeWork',
+                'headline'         => $entry['title'],
+                'description'      => $entry['summary'],
+                'url'              => $meta['url'],
+                'mainEntityOfPage' => $meta['url'],
+                'author'           => ['@id' => "$home#organization"],
+                'publisher'        => ['@id' => "$home#organization"],
+            ];
+        }
         if ($meta['image']) {
             $item['image'] = $meta['image'];
         }
@@ -117,6 +151,17 @@ function seo_schema(array $meta, ?array $entry): string
             $item['datePublished'] = $entry['date'];
         }
         $graph[] = $item;
+
+        if (!empty($entry['faq'])) {
+            $graph[] = [
+                '@type'      => 'FAQPage',
+                'mainEntity' => array_map(fn ($question) => [
+                    '@type'          => 'Question',
+                    'name'           => $question['title'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $question['text']],
+                ], $entry['faq']),
+            ];
+        }
     }
 
     return json_encode(

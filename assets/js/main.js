@@ -108,6 +108,51 @@ function initHeader() {
 
 /* ------------------------------------------------------------------ */
 
+/*
+ * Services mega menu: opens when the mouse rests on "Services", with the arrow
+ * button, or with the down arrow key on the link. Escape, a click outside or
+ * leaving with the mouse or keyboard closes it.
+ */
+function initMegaMenu() {
+    document.querySelectorAll('[data-mega]').forEach((item) => {
+        const link = item.querySelector(':scope > a');
+        const toggle = item.querySelector('.mega-toggle');
+        let timer = 0;
+
+        const set = (open) => {
+            clearTimeout(timer);
+            item.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open);
+            toggle.setAttribute('aria-label', open ? 'Hide all services' : 'Show all services');
+        };
+        const later = (open, delay) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => set(open), delay);
+        };
+
+        item.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') later(true, 90); });
+        item.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') later(false, 240); });
+        toggle.addEventListener('click', () => set(!item.classList.contains('is-open')));
+
+        link.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowDown') return;
+            event.preventDefault();
+            set(true);
+            item.querySelector('.mega-card')?.focus();
+        });
+        item.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !item.classList.contains('is-open')) return;
+            set(false);
+            toggle.focus();
+        });
+        item.addEventListener('focusout', (event) => { if (!item.contains(event.relatedTarget)) set(false); });
+        document.addEventListener('click', (event) => { if (!item.contains(event.target)) set(false); });
+    });
+}
+
+
+/* ------------------------------------------------------------------ */
+
 /* Adds .is-visible when elements scroll into view (styles in base.css) */
 
 function initReveal() {
@@ -527,6 +572,37 @@ function initAccordion() {
 
 /* ------------------------------------------------------------------ */
 
+/* Package tabs on the Services page: one tab per service, arrow keys move between tabs */
+function initPackages() {
+    document.querySelectorAll('[data-packages]').forEach((box) => {
+        const tabs = [...box.querySelectorAll('[role="tab"]')];
+        const panels = [...box.querySelectorAll('[role="tabpanel"]')];
+
+        const show = (index, focus = false) => {
+            tabs.forEach((tab, i) => {
+                const active = i === index;
+                tab.setAttribute('aria-selected', active);
+                tab.tabIndex = active ? 0 : -1;
+                panels[i].classList.toggle('is-active', active);
+            });
+            if (focus) tabs[index].focus();
+        };
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => show(index));
+            tab.addEventListener('keydown', (event) => {
+                const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+                if (!(event.key in moves)) return;
+                event.preventDefault();
+                show((moves[event.key] + tabs.length) % tabs.length, true);
+            });
+        });
+    });
+}
+
+
+/* ------------------------------------------------------------------ */
+
 /*
  * ID badges hanging from a strap. The badge is a pendulum on an elastic strap:
  * drag it, throw it, and it swings back. Enter or a double click flips it.
@@ -651,6 +727,7 @@ function initFooterWordmark() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initHeader();
+    initMegaMenu();
     initReveal();
     initCursor();
     initScramble();
@@ -661,6 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMarquee();
     initImageTrail();
     initAccordion();
+    initPackages();
     initLanyards();
     initContactForm();
     initFooterWordmark();

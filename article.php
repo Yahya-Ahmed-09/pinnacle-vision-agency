@@ -15,7 +15,11 @@ require __DIR__ . '/includes/header.php';
     <div class="container">
         <div class="article-meta">
             <p class="label"><a class="text-link" href="journal.php">← Journal</a></p>
+<?php if (!empty($article['service'])): ?>
+            <p class="label"><a class="text-link accent" href="<?= e(service_url($article['service'])) ?>"><?= e($article['category']) ?> ↗</a></p>
+<?php else: ?>
             <p class="label accent"><?= e($article['category']) ?></p>
+<?php endif ?>
             <time datetime="<?= $article['date'] ?>"><?= date('M j, Y', strtotime($article['date'])) ?></time>
             <p class="label muted"><?= e($article['read']) ?></p>
         </div>
@@ -41,6 +45,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <?php
+partial('related-service', ['slug' => $article['service'] ?? '', 'label' => '(Need help with this?)']);
 partial('next-link', [
     'href'  => "article.php?slug=$nextSlug",
     'label' => '(Next article) ↗',

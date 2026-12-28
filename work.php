@@ -10,7 +10,10 @@ require __DIR__ . '/includes/header.php';
         <p class="label muted"><?= e($page['label']) ?></p>
         <h1 class="display" data-split><?= split_words($page['intro']) ?></h1>
         <div class="work-intro-foot">
-            <p class="label"><?= e($page['fields']) ?></p>
+            <p class="label work-fields"><?= implode(' · ', array_map(
+                fn ($name, $slug) => '<a class="text-link" href="' . e(service_url($slug)) . '">' . e($name) . '</a>',
+                array_keys($page['fields']), $page['fields']
+            )) ?></p>
             <p class="body"><?= e($page['text']) ?></p>
         </div>
     </div>

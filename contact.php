@@ -55,23 +55,23 @@ require __DIR__ . '/includes/header.php';
             <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-row">
                 <label><span class="label muted">Name</span>
-                    <input type="text" name="name" placeholder="Jane Doe" autocomplete="name" required value="<?= e($values['name']) ?>"></label>
+                    <input type="text" name="name" placeholder="Your name" autocomplete="name" required value="<?= e($values['name']) ?>"></label>
                 <label><span class="label muted">Email</span>
-                    <input type="email" name="email" placeholder="jane@company.com" autocomplete="email" required value="<?= e($values['email']) ?>"></label>
+                    <input type="email" name="email" placeholder="you@company.com" autocomplete="email" required value="<?= e($values['email']) ?>"></label>
             </div>
             <div class="form-row">
                 <label><span class="label muted">Company</span>
                     <input type="text" name="company" placeholder="Company name" autocomplete="organization" value="<?= e($values['company']) ?>"></label>
-                <label><span class="label muted">Budget</span>
+                <label><span class="label muted">Package</span>
                     <select name="budget">
-                        <option value="">Select a range</option>
+                        <option value="">Select a package</option>
 <?php foreach ($page['budgets'] as $budget): ?>
                         <option<?= $values['budget'] === $budget ? ' selected' : '' ?>><?= e($budget) ?></option>
 <?php endforeach ?>
                     </select></label>
             </div>
             <label><span class="label muted">Project</span>
-                <textarea name="project" placeholder="A few sentences about the project, timeline and what success looks like." required><?= e($values['project']) ?></textarea></label>
+                <textarea name="project" placeholder="Tell us the service you need, your timeline and what success looks like." required><?= e($values['project']) ?></textarea></label>
             <button class="submit" type="submit">
                 <span><?= e($page['button']) ?></span>
                 <span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>

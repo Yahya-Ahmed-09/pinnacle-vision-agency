@@ -91,8 +91,12 @@ function image(string $name, string $alt = '', string $sizes = '100vw', bool $la
 {
     static $cache = [];
 
+    $dir = __DIR__ . '/../assets/images/';
+    if (!is_file($dir . $name . '.jpg')) {
+        $name = site('placeholder_image'); // the real image has not been uploaded yet
+    }
+
     if (!isset($cache[$name])) {
-        $dir = __DIR__ . '/../assets/images/';
         [$width, $height] = getimagesize($dir . $name . '.jpg');
         $srcset = [];
         foreach ([512, 683, 768, 772, 1024, 2048] as $w) {
@@ -153,6 +157,36 @@ function next_entry(array $entries, string $slug): string
     $index = array_search($slug, $slugs, true);
 
     return $slugs[($index + 1) % count($slugs)];
+}
+
+/** Address of a service page: "services/seo", or "service.php?slug=seo" when pretty_urls is off in config.php. */
+function service_url(string $slug): string
+{
+    return site('pretty_urls') ? "services/$slug" : "service.php?slug=$slug";
+}
+
+/** One service from data/service-list.php by its slug, or null. */
+function find_service(string $slug): ?array
+{
+    foreach (data('service-list') as $service) {
+        if ($service['slug'] === $slug) {
+            return $service;
+        }
+    }
+
+    return null;
+}
+
+/** The starting price of a service ("From $1,499"), from the first package on the Services page. */
+function service_price(string $name): string
+{
+    foreach (data('services')['packages'] as $group) {
+        if ($group['service'] === $name) {
+            return $group['plans'][0]['price'] ?? '';
+        }
+    }
+
+    return '';
 }
 
 /** Send the 404 page and stop. */

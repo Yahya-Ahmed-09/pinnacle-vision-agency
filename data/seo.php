@@ -26,28 +26,28 @@ return [
 
     'pages' => [
         'index.php' => [
-            'title'       => '{brand} — Creative Agency in {city}',
-            'description' => '{brand} is an independent creative agency in {city}. We build brand identities, websites, motion and campaigns for brands that want to be remembered.',
+            'title'       => '{brand} — Web Design Agency in the USA',
+            'description' => '{brand} is a US web design and digital marketing agency. We offer website development, logo design, SEO and brand development for businesses across America.',
         ],
         'work.php' => [
-            'title'       => 'Work: Branding, Web & Motion Projects — {brand}',
-            'description' => 'See selected projects by {brand}: brand identities, websites, motion systems, campaigns and digital products, each with the idea and the results.',
+            'title'       => 'Work: Web Design & E-Commerce Projects — {brand}',
+            'description' => 'See selected projects by {brand}: Shopify stores, WordPress websites, landing pages and custom e-commerce, each with the goal and the build.',
         ],
-        'studio.php' => [
-            'title'       => 'Studio: Meet the Team — {brand}',
-            'description' => 'Meet the people behind {brand}, a small independent creative studio in {city}. Our values, our team, and the awards on the shelf.',
+        'about.php' => [
+            'title'       => 'About Us: Meet the Team — {brand}',
+            'description' => 'Meet the team behind {brand}, a web design, SEO and branding agency serving the USA. Our values, our people and our recognition.',
         ],
         'services.php' => [
             'title'       => 'Services & Pricing — {brand}',
-            'description' => 'Brand identity, websites, motion, campaigns, products and strategy. See how {brand} works, what each service includes and what projects cost.',
+            'description' => 'Web design & development, logo design, digital marketing, SEO and brand development for US businesses. Compare {brand} packages and prices.',
         ],
         'journal.php' => [
-            'title'       => 'Journal: Design Essays & Notes — {brand}',
-            'description' => 'Essays, process notes and studio stories from {brand} on web performance, motion design, naming and building brands for the internet.',
+            'title'       => 'Journal: Web, SEO & Brand Tips — {brand}',
+            'description' => 'Practical notes from {brand} on web design, SEO, logo design, digital marketing and building brands that grow online.',
         ],
         'contact.php' => [
             'title'       => 'Contact: Start a Project — {brand}',
-            'description' => 'Tell us what you’re making. Start a project with {brand} in {city}: send a short message and we reply within two working days.',
+            'description' => 'Need a website, logo, SEO or marketing? Contact {brand}, serving the USA. Send a message and we reply within two business days.',
         ],
 
         // To give one project or article its own texts, add it like this:
@@ -59,4 +59,8 @@ return [
     'project_description' => '{summary} See the challenge, our approach and the results.',
     'article_title'       => '{title} — {brand}',
     'article_description' => '{summary} Read the {read} article in the {brand} journal.',
+
+    // Service pages: filled in from data/service-pages.php
+    'service_title'       => '{seo_title} — {brand}',
+    'service_description' => '{seo_description}',
 ];

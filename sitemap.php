@@ -7,6 +7,9 @@ $pages = ['index.php' => ''];
 foreach (array_keys(site('nav')) as $file) {
     $pages[$file] = '';
 }
+foreach (data('service-list') as $service) {
+    $pages[service_url($service['slug'])] = '';
+}
 foreach (array_keys(data('projects')) as $slug) {
     $pages["project.php?slug=$slug"] = '';
 }

@@ -36,14 +36,14 @@ function contact_send(array $values): bool
         'Name: ' . $oneLine($values['name']),
         'Email: ' . $values['email'],
         'Company: ' . ($oneLine($values['company']) ?: '—'),
-        'Budget: ' . (in_array($values['budget'], data('contact')['budgets'], true) ? $values['budget'] : '—'),
+        'Package: ' . (in_array($values['budget'], data('contact')['budgets'], true) ? $values['budget'] : '—'),
         '',
         $values['project'],
     ]);
 
     return @mail(
         site('form_to'),
-        mb_encode_mimeheader('New project enquiry from ' . $oneLine($values['name']), 'UTF-8'),
+        mb_encode_mimeheader('New project inquiry from ' . $oneLine($values['name']), 'UTF-8'),
         $body,
         [
             'From'         => site('form_from'),

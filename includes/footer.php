@@ -19,6 +19,12 @@ $phoneLink = 'tel:' . preg_replace('/[^+\d]/', '', site('phone'));
             <p><a href="<?= $phoneLink ?>"><?= e(site('phone')) ?></a></p>
         </div>
         <div>
+            <p class="label muted">(<?= e($footer['columns']['services']) ?>)</p>
+<?php foreach (data('service-list') as $item): ?>
+            <p><a href="<?= e(service_url($item['slug'])) ?>"><?= e($item['name']) ?></a></p>
+<?php endforeach ?>
+        </div>
+        <div>
             <p class="label muted">(<?= e($footer['columns']['sitemap']) ?>)</p>
 <?php foreach (site('nav') as $href => $label): ?>
             <p><a href="<?= $href ?>"><?= e($label) ?></a></p>

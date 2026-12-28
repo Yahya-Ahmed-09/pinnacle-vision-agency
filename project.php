@@ -15,15 +15,19 @@ require __DIR__ . '/includes/header.php';
     <div class="container">
         <div class="case-tags">
             <p class="label muted">(Case Study)</p>
+<?php if (!empty($project['service'])): ?>
+            <p class="label"><a class="text-link accent" href="<?= e(service_url($project['service'])) ?>"><?= e($project['category']) ?> ↗</a></p>
+<?php else: ?>
             <p class="label accent"><?= e($project['category']) ?></p>
+<?php endif ?>
         </div>
         <h1 class="display" data-reveal style="--reveal-y: 50px"><?= e($project['title']) ?></h1>
         <div class="case-summary">
             <p class="lead"><?= e($project['summary']) ?></p>
             <dl class="case-meta">
-<?php foreach (['client', 'year', 'role', 'services'] as $field): ?>
+<?php foreach (['client' => 'Client', 'year' => 'Year', 'role' => 'Role', 'platform' => 'Platform', 'services' => 'Services', 'stack' => 'Tech stack'] as $field => $name): if (empty($project[$field])) continue ?>
                 <div>
-                    <dt class="label muted"><?= ucfirst($field) ?></dt>
+                    <dt class="label muted"><?= $name ?></dt>
                     <dd class="body"><?= e($project[$field]) ?></dd>
                 </div>
 <?php endforeach ?>
@@ -58,7 +62,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section case-block">
     <div class="container">
-<?php partial('section-head', ['label' => '(02) Results']) ?>
+<?php partial('section-head', ['label' => '(02) At a glance']) ?>
         <div class="case-results">
 <?php foreach ($project['results'] as $value => $label): ?>
             <div data-reveal style="--reveal-y: 30px">
@@ -71,6 +75,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <?php
+partial('related-service', ['slug' => $project['service'] ?? '', 'label' => '(Service behind this project)']);
 partial('next-link', [
     'href'  => "project.php?slug=$nextSlug",
     'label' => '(Next project) ↗',

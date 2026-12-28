@@ -6,9 +6,13 @@ $current = 'services.php';
 require __DIR__ . '/includes/header.php';
 
 $details = array_map(
-    fn ($service) => ['title' => $service['name'], 'text' => $service['text'], 'tags' => $service['details']],
+    fn ($service) => [
+        'title' => $service['name'], 'text' => $service['text'], 'tags' => $service['details'],
+        'link'  => [service_url($service['slug']), "Explore {$service['name']} ↗"],
+    ],
     data('service-list')
 );
+$serviceSlugs = array_column(data('service-list'), 'slug', 'name');
 ?>
 <section class="section page-intro">
     <div class="container">
@@ -51,20 +55,24 @@ $details = array_map(
 <section class="section section-follow">
     <div class="container">
 <?php partial('section-head', $page['plans_head']) ?>
-        <div class="plans">
-<?php foreach ($page['plans'] as $i => $plan): ?>
-            <div class="plan<?= !empty($plan['featured']) ? ' plan-featured' : '' ?>" data-reveal style="--reveal-y: 30px; --reveal-delay: <?= $i * 80 ?>ms">
-                <div class="plan-top">
-                    <p class="label"><?= e($plan['time']) ?></p>
-                    <h3 class="heading"><?= e($plan['name']) ?></h3>
-                    <p class="body"><?= e($plan['text']) ?></p>
-                </div>
-                <div class="plan-bottom">
-<?php foreach ($plan['list'] as $line): ?>
-                    <p class="body">✳ <?= e($line) ?></p>
+        <div class="packages" data-packages>
+            <div class="package-tabs" role="tablist" aria-label="Packages by service">
+<?php foreach ($page['packages'] as $t => $group): ?>
+                <button class="package-tab micro" type="button" role="tab" id="package-tab-<?= $t ?>" aria-controls="package-panel-<?= $t ?>" aria-selected="<?= $t === 0 ? 'true' : 'false' ?>"<?= $t === 0 ? '' : ' tabindex="-1"' ?>><?= e($group['service']) ?></button>
 <?php endforeach ?>
-                    <p class="subheading"><?= e($plan['price']) ?></p>
+            </div>
+<?php foreach ($page['packages'] as $t => $group): ?>
+            <div class="package-panel<?= $t === 0 ? ' is-active' : '' ?>" role="tabpanel" id="package-panel-<?= $t ?>" aria-labelledby="package-tab-<?= $t ?>">
+                <p class="package-panel-title label muted">(<?= two_digits($t + 1) ?>) <?= e($group['service']) ?></p>
+                <div class="plans">
+<?php foreach ($group['plans'] as $i => $plan) partial('plan-card', ['plan' => $plan, 'i' => $i]) ?>
                 </div>
+<?php if (!empty($group['note'])): ?>
+                <p class="package-note body"><?= e($group['note']) ?></p>
+<?php endif ?>
+<?php if (isset($serviceSlugs[$group['service']])): ?>
+                <p class="package-link label"><a class="text-link" href="<?= e(service_url($serviceSlugs[$group['service']])) ?>">Full <?= e($group['service']) ?> details ↗</a></p>
+<?php endif ?>
             </div>
 <?php endforeach ?>
         </div>

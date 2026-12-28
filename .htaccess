@@ -3,8 +3,43 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # ---------- 1. Old addresses move for good (301) to the clean ones ----------
+    # Only for GET and HEAD, so the contact form (POST) keeps working.
+
+    # studio, studio.php  ->  about  (old address of the About page)
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+((?:[^\s?]*/)?)studio(?:\.php)?/?[\s?] [NC]
+    RewriteRule ^ /%1about [R=301,L,NE]
+
+    # service.php?slug=seo  ->  services/seo
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+(.*?)service(?:\.php)?\?slug=([a-z0-9-]+)[\s&] [NC]
+    RewriteRule ^ /%1services/%2? [R=301,L,NE]
+
+    # index.php  ->  /
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+(.*?/)?index\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # work.php  ->  work  (query strings stay: project.php?slug=lumen -> project?slug=lumen)
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+(\S+?)\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # work/  ->  work  (not for real folders)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+(\S+?)/(?:\?\S*)?\s
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # ---------- 2. Clean addresses are served by the PHP files ----------
+
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
     RewriteRule ^robots\.txt$ robots.php [L]
+
+    # Service pages under their parent: services/web-design-development
+    RewriteRule ^services/?$ services.php [L]
+    RewriteRule ^services/([a-z0-9-]+)/?$ service.php?slug=$1 [L,QSA]
+
+    # work  ->  work.php, contact  ->  contact.php and so on
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
 </IfModule>
 
 <IfModule mod_expires.c>

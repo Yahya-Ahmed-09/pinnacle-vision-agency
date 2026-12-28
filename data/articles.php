@@ -1,73 +1,78 @@
 <?php
 /**
  * Journal articles, newest first.
- * The key is the slug: article.php?slug=motion-is-a-brand-asset
+ * The key is the slug: article.php?slug=ads-arent-a-strategy
+ * "service" is the slug of the related service page (data/service-list.php).
  * Body rows are [tag, text]; the tag is h2, h3 or p.
  */
 
 return [
-    'slow-websites-are-a-design-decision' => [
-        'title'    => 'Slow websites are a design decision',
-        'category' => 'Essay',
+    'a-slow-website-is-a-lost-customer' => [
+        'title'    => 'A slow website is a lost customer',
+        'category' => 'Web Design',
+        'service'  => 'web-design-development', // service page this links to
         'date'     => '2026-09-18',
         'read'     => '6 min',
-        'summary'  => 'Speed isn’t a dev ticket. It’s the first impression you design — or forget to.',
+        'summary'  => 'Speed is the first impression you design — and Google is judging it too.',
         'cover'    => 'dark-room',
         'body'     => [
-            ['h2', 'Every millisecond is a mood'],
-            ['p', 'Nobody remembers a site because it loaded fast. Everybody remembers the one that didn’t. Performance is a feeling before it is a metric, and that makes it a design problem.'],
+            ['h2', 'Every second costs you'],
+            ['p', 'Visitors leave slow pages before they read a word, and Google notices. Speed shapes trust, rankings and sales, so it is a design decision, not just a developer task.'],
             ['h2', 'What we do differently'],
-            ['p', 'We set a weight budget before the first sketch, design with real content instead of placeholders, and treat every animation as something that has to earn its frames.'],
+            ['p', 'We set a speed budget before design starts, compress every image, load only what each page needs and test Core Web Vitals on real phones before launch.'],
             ['h3', 'The short version'],
-            ['p', 'Fewer fonts, smaller images, motion with purpose. The rest is discipline.'],
+            ['p', 'Fewer fonts, lighter images, cleaner code. The rest is discipline.'],
         ],
     ],
-    'inside-the-studio-a-week-of-side-quests' => [
-        'title'    => 'Inside the studio: a week of side quests',
-        'category' => 'Studio',
+    'what-makes-a-great-logo-work' => [
+        'title'    => 'What makes a great logo actually work?',
+        'category' => 'Logo Design',
+        'service'  => 'logo-design', // service page this links to
         'date'     => '2026-08-02',
         'read'     => '4 min',
-        'summary'  => 'Once a quarter we stop client work for a week and make something nobody asked for.',
+        'summary'  => 'A good logo isn’t the most detailed one. It’s the one people remember at a glance.',
         'cover'    => 'studio-desk',
         'body'     => [
-            ['h2', 'Why we do it'],
-            ['p', 'Side quests keep the studio curious. They’re where we test tools, break habits and find the ideas that end up in client work six months later.'],
-            ['h2', 'This round'],
-            ['p', 'A typeface made from parking-garage signage, a lanyard you can throw around a website, and a very serious study of how long a hover state should last.'],
-            ['h3', 'What stuck'],
-            ['p', 'Two of the experiments are already live on this site. Try grabbing the lanyards on the Studio page.'],
+            ['h2', 'Simple wins'],
+            ['p', 'The logos people remember are simple enough to sketch from memory. Every extra detail makes a mark harder to read, print and recognize.'],
+            ['h2', 'Our test'],
+            ['p', 'We shrink every concept to favicon size, print it in one color and view it from across the room. If it fails, it goes back to the sketchbook.'],
+            ['h3', 'The takeaway'],
+            ['p', 'A logo should work in black and white first. Color, motion and polish come after.'],
         ],
     ],
-    'motion-is-a-brand-asset' => [
-        'title'    => 'Motion is a brand asset',
-        'category' => 'Motion',
+    'ads-arent-a-strategy' => [
+        'title'    => 'Ads aren’t a strategy',
+        'category' => 'Marketing',
+        'service'  => 'digital-marketing', // service page this links to
         'date'     => '2026-06-11',
         'read'     => '5 min',
-        'summary'  => 'Your logo has a voice. Motion decides how it speaks.',
+        'summary'  => 'Spending is easy. Knowing what works is the hard part.',
         'cover'    => 'prism',
         'body'     => [
-            ['h2', 'Static brands, moving world'],
-            ['p', 'Most identities are still designed as if they’ll live on paper. Then they meet a screen and every team animates them differently.'],
-            ['h2', 'A motion language'],
-            ['p', 'We define timing, easing and behaviour the same way we define color and type: as tokens the whole company can use.'],
+            ['h2', 'Likes don’t pay the bills'],
+            ['p', 'Most businesses post often and boost at random. The likes come in but the leads don’t, because nothing ties the content to a goal.'],
+            ['h2', 'A simple system'],
+            ['p', 'We set one goal per campaign, track it from first click to inquiry and move budget to what actually works.'],
             ['h3', 'Start small'],
-            ['p', 'Three curves, two durations and one signature move are enough to make a brand feel alive and consistent.'],
+            ['p', 'One platform, one clear offer and one number to track are enough to see what really drives sales.'],
         ],
     ],
-    'naming-things-is-hard' => [
-        'title'    => 'Naming things is hard. Here’s how we do it.',
-        'category' => 'Process',
+    'a-brand-is-more-than-a-logo' => [
+        'title'    => 'A brand is more than a logo. Here’s why.',
+        'category' => 'Branding',
+        'service'  => 'brand-development', // service page this links to
         'date'     => '2026-04-27',
         'read'     => '7 min',
-        'summary'  => 'Our naming process in five steps, from a wall of words to the one that survives trademark checks.',
+        'summary'  => 'Our brand development process, from the first workshop to guidelines your team can use.',
         'cover'    => 'desk-gadgets',
         'body'     => [
-            ['h2', 'Quantity first'],
-            ['p', 'We start with hundreds of names, most of them terrible. That’s the point: good names hide behind bad ones.'],
-            ['h2', 'Then we get picky'],
-            ['p', 'Pronounceable, ownable, available, and a little bit strange. Every name on the shortlist has to pass all four.'],
+            ['h2', 'Strategy first'],
+            ['p', 'We start with who you serve, what you stand for and why customers should pick you over the rest.'],
+            ['h2', 'Then we design it'],
+            ['p', 'Logo, colors, type and tone of voice, each one built on the strategy, not on trends or guesswork.'],
             ['h3', 'The last mile'],
-            ['p', 'We test the final three in context — on a business card, in a sentence, shouted across a room — before anyone falls in love.'],
+            ['p', 'We test the brand in real life — on a website, a social post and a business card — then write guidelines your team can follow.'],
         ],
     ],
 ];

@@ -1,8 +1,11 @@
 <?php /** 3D wheel of services with a preview. Turns with scroll, drag, click and arrow keys (initWheel in main.js). */
 $services = data('service-list');
 $total = two_digits(count($services));
+
+// Length of the longest service name: the CSS makes the letters smaller when it would not fit.
+$wheelChars = max(array_map(fn ($service) => mb_strlen($service['name']), $services));
 ?>
-<div class="wheel" data-wheel>
+<div class="wheel" data-wheel style="--wheel-chars: <?= $wheelChars ?>">
     <div class="wheel-sticky">
         <div class="wheel-list" role="listbox" aria-label="Services" tabindex="0" data-cursor="Drag">
             <div class="wheel-drum">
@@ -28,6 +31,9 @@ $total = two_digits(count($services));
                     <li class="micro"><?= e($tag) ?></li>
 <?php endforeach ?>
                 </ul>
+<?php if (!empty($service['slug'])): ?>
+                <a class="label text-link wheel-link" href="<?= e(service_url($service['slug'])) ?>">Explore <?= e($service['name']) ?> ↗</a>
+<?php endif ?>
             </div>
 <?php endforeach ?>
         </div>

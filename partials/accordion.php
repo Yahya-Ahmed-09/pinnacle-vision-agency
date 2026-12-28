@@ -1,4 +1,4 @@
-<?php /** Expandable rows. Vars: $items (title, text, tags), $open (index open at start, or null) */ ?>
+<?php /** Expandable rows. Vars: $items (title, text, tags, optional link [href, text]), $open (index open at start, or null) */ ?>
 <div class="accordion">
 <?php foreach ($items as $i => $item): ?>
     <details<?= $i === ($open ?? null) ? ' open' : '' ?>>
@@ -10,6 +10,9 @@
         <div class="accordion-body">
             <p class="lead"><?= e($item['text']) ?></p>
             <p class="label accent"><?= e($item['tags']) ?></p>
+<?php if (!empty($item['link'])): ?>
+            <p class="label"><a class="text-link" href="<?= e($item['link'][0]) ?>"><?= e($item['link'][1]) ?></a></p>
+<?php endif ?>
         </div>
     </details>
 <?php endforeach ?>

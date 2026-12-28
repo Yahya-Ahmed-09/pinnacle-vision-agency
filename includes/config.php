@@ -12,8 +12,10 @@ return [
     /* ---------- Brand ---------- */
 
     'name' => 'PINNACLE VISION AGENCY',      // used everywhere, also where /data says {brand}
-    'logo' => 'assets/images/White-Landscape-Logo.webp',                   // e.g. 'assets/images/logo.svg'; empty = the name as text
+    'logo' => 'assets/images/White-Landscape-Logo.webp',                   // e.g. 'assets/images/logo.svg'; empty = the name as text. Shown in dark mode.
+    'logo_light' => 'assets/images/Dark-Landscape-Logo.webp',              // dark version of the logo for light mode; empty = 'logo' in both modes
     'favicon' => 'assets/images/favicon.webp',                // e.g. 'assets/images/favicon.png'; empty = first letter on the accent colour
+    'placeholder_image' => 'studio-desk',                     // shown wherever an image from /data is not uploaded yet (assets/images/<name>.jpg)
 
     /* ---------- Colours ---------- */
 
@@ -53,9 +55,9 @@ return [
     'email_jobs'    => 'jobs@internetdept.studio',
     'phone'         => '+49 30 1234 5678',
     'address'       => ['Torstraße 109', '10119 Berlin, Germany'],
-    'city'          => 'Berlin',
-    'time_zone'     => 'Europe/Berlin', // clock on the home page
-    'location_line' => 'Berlin — Worldwide',
+    'city'          => 'USA',
+    'time_zone'     => 'America/New_York', // clock on the home page
+    'location_line' => 'USA — Nationwide',
     'status'        => 'Booking Q1 2027', // next to the orange dot in the header
 
     /* ---------- Contact form ---------- */
@@ -65,9 +67,13 @@ return [
 
     /* ---------- Menu and links ---------- */
 
+    // true = service pages live at services/web-design-development (needs the rules in .htaccess,
+    // which XAMPP and Hostinger support). false = service.php?slug=web-design-development
+    'pretty_urls' => true,
+
     'nav' => [
         'work.php'     => 'Work',
-        'studio.php'   => 'Studio',
+        'about.php'    => 'About',
         'services.php' => 'Services',
         'journal.php'  => 'Journal',
         'contact.php'  => 'Contact',
@@ -76,7 +82,7 @@ return [
     'social' => [
         'Instagram' => 'https://instagram.com/',
         'LinkedIn'  => 'https://linkedin.com/',
-        'Are.na'    => 'https://are.na/',
-        'Read.cv'   => 'https://read.cv/',
+        'Facebook'  => 'https://facebook.com/',
+        'Behance'   => 'https://behance.net/',
     ],
 ];

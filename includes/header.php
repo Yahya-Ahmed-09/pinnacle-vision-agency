@@ -2,13 +2,21 @@
 /** Page start. Set $page (a file from /data with "title" and "description") and $current (menu file) first. */
 $current ??= '';
 require_once __DIR__ . '/seo.php';
-$entry = $project ?? $article ?? null;
+$entry = $project ?? $article ?? $service ?? null;
 $meta  = seo($page, $entry, $slug ?? '');
+
+// Pages in a sub-folder address (services/seo) need a <base> so that relative links still start at the site root.
+$requestDir = rtrim(dirname(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) . 'x'), '/');
+$scriptDir  = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+$needsBase  = $requestDir !== $scriptDir;
 ?>
 <!doctype html>
 <html lang="en" data-default-theme="<?= e(site('default_theme')) ?>">
 <head>
     <meta charset="utf-8">
+<?php if ($needsBase): ?>
+    <base href="<?= e(site_url()) ?>/">
+<?php endif ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($meta['title']) ?></title>
 <?php if ($meta['description']): ?>
@@ -50,7 +58,10 @@ $meta  = seo($page, $entry, $slug ?? '');
 <body>
 <header class="site-header">
     <a class="wordmark" href="index.php">
-<?php if (site('logo')): ?>
+<?php if (site('logo') && site('logo_light')): ?>
+        <img class="logo-for-light" src="<?= e(site('logo_light')) ?>" alt="<?= e(site('name')) ?>">
+        <img class="logo-for-dark" src="<?= e(site('logo')) ?>" alt="" aria-hidden="true">
+<?php elseif (site('logo')): ?>
         <img src="<?= e(site('logo')) ?>" alt="<?= e(site('name')) ?>">
 <?php else: ?>
         <?= e(site('name')) ?>©
@@ -59,7 +70,11 @@ $meta  = seo($page, $entry, $slug ?? '');
 
     <nav class="main-nav" aria-label="Main">
 <?php $i = 0; foreach (site('nav') as $href => $label): ?>
+<?php if ($href === 'services.php'): ?>
+<?php partial('mega-menu', ['label' => $label, 'number' => two_digits(++$i), 'active' => $current === $href]) ?>
+<?php else: ?>
         <a href="<?= $href ?>"<?= $current === $href ? ' aria-current="page"' : '' ?>><span><?= e($label) ?></span><small><?= two_digits(++$i) ?></small></a>
+<?php endif ?>
 <?php endforeach ?>
     </nav>
 
@@ -88,6 +103,13 @@ $meta  = seo($page, $entry, $slug ?? '');
     <nav aria-label="Main">
 <?php $i = 0; foreach (site('nav') as $href => $label): ?>
         <a href="<?= $href ?>"><span><?= e($label) ?></span><small>(<?= two_digits(++$i) ?>)</small></a>
+<?php if ($href === 'services.php'): ?>
+        <div class="mobile-sub">
+<?php foreach (data('service-list') as $s => $item): ?>
+            <a href="<?= e(service_url($item['slug'])) ?>"><small><?= two_digits($s + 1) ?></small><span><?= e($item['name']) ?></span></a>
+<?php endforeach ?>
+        </div>
+<?php endif ?>
 <?php endforeach ?>
     </nav>
     <div class="mobile-menu-foot">
