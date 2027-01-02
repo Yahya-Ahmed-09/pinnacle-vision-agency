@@ -8,6 +8,23 @@ $_SESSION['token'] ??= bin2hex(random_bytes(16));
 $values = contact_values($_POST);
 $error  = null;
 
+// Quote buttons on the package cards link here with ?service=…&package=…:
+// prefill the form so the visitor does not have to type the package again.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+    && is_string($_GET['service'] ?? null) && is_string($_GET['package'] ?? null)) {
+    foreach (data('services')['packages'] as $group) {
+        if ($group['service'] !== $_GET['service']) {
+            continue;
+        }
+        foreach ($group['plans'] as $plan) {
+            if ($plan['name'] === $_GET['package']) {
+                $values['budget']  = $plan['name'];
+                $values['project'] = "Hi, I'd like a quote for the {$group['service']} {$plan['name']} package ({$plan['price']}).\n\n";
+            }
+        }
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['token'] ?? '';
 

@@ -22,7 +22,7 @@ return [
         ['Built to last', 'Every project ends with a site and brand your team can run — documented and easy to update.'],
     ],
 
-    // ID badges. "photo" and "cover" are files in assets/images (without .jpg).
+    // ID badges. "photo" and "cover" are files in assets/images (without .webp).
     'team_head' => ['label' => '(02) Team', 'title' => 'Meet the team. Grab a pass.'],
     'team'      => [
         ['name' => 'Mika Lindqvist', 'role' => 'Creative Director', 'photo' => 'team-mika-lindqvist', 'cover' => 'prism'],

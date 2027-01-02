@@ -2,7 +2,7 @@
 /**
  * Case studies, in the order they appear on the site.
  * The key is the slug: project.php?slug=noht
- * "cover" and "gallery" are file names from assets/images (without .jpg).
+ * "cover" and "gallery" are file names from assets/images (without .webp).
  *   Until an image is uploaded, the placeholder from config.php is shown.
  * "service" is the slug of the related service page (data/service-list.php).
  * "platform" and "stack" are shown with Client, Year, Role and Services on the case study.

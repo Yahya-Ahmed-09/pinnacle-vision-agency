@@ -835,6 +835,13 @@ a:hover > .zoom img { transform: scale(1.05); }
 .plan-list { display: flex; flex-direction: column; gap: 8px; }
 .plan-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); font-size: 15px; line-height: 1.45; }
 .plan-featured .plan-best { color: color-mix(in srgb, currentColor 70%, transparent); }
+.plans .plan-bottom { flex: 1; }
+.plan .button { margin-top: auto; }
+.plan-list { padding-bottom: 14px; }
+.plan-featured .button { background: var(--accent); color: var(--on-accent); }
+.plan-featured .button-icon { background: var(--on-accent); color: var(--accent); }
+.plan-featured .button:hover { background: var(--background); color: var(--text); }
+.plan-featured .button:hover .button-icon { background: var(--accent); color: var(--on-accent); }
 
 @media (max-width: 1199.98px) {
     .services-wheel { padding: 16px var(--gutter) 96px; }

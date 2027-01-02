@@ -58,10 +58,17 @@ function seo(array $page, ?array $entry, string $slug): array
     }
 
     $image = $entry['cover'] ?? $seo['share_image'];
-    if (!is_file(__DIR__ . "/../assets/images/$image.jpg")) {
-        $image = $seo['share_image']; // cover not uploaded yet
+    // Social platforms prefer jpg: use the 1200px "-og.jpg" copy when there is one.
+    $path = null;
+    foreach (["$image-og.jpg", "$image.jpg", "$image.webp"] as $file) {
+        if (is_file(__DIR__ . "/../assets/images/$file")) {
+            $path = "assets/images/$file";
+            break;
+        }
     }
-    $path  = "assets/images/$image.jpg";
+    if ($path === null) { // cover not uploaded yet
+        $path = 'assets/images/' . $seo['share_image'] . '.jpg';
+    }
     $size  = @getimagesize(__DIR__ . "/../$path");
 
     return [

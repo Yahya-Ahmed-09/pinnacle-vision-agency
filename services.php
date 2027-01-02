@@ -65,7 +65,7 @@ $serviceSlugs = array_column(data('service-list'), 'slug', 'name');
             <div class="package-panel<?= $t === 0 ? ' is-active' : '' ?>" role="tabpanel" id="package-panel-<?= $t ?>" aria-labelledby="package-tab-<?= $t ?>">
                 <p class="package-panel-title label muted">(<?= two_digits($t + 1) ?>) <?= e($group['service']) ?></p>
                 <div class="plans">
-<?php foreach ($group['plans'] as $i => $plan) partial('plan-card', ['plan' => $plan, 'i' => $i]) ?>
+<?php foreach ($group['plans'] as $i => $plan) partial('plan-card', ['plan' => $plan, 'service' => $group['service'], 'i' => $i]) ?>
                 </div>
 <?php if (!empty($group['note'])): ?>
                 <p class="package-note body"><?= e($group['note']) ?></p>

@@ -14,7 +14,7 @@ return [
         'date'     => '2026-09-18',
         'read'     => '6 min',
         'summary'  => 'Speed is the first impression you design — and Google is judging it too.',
-        'cover'    => 'dark-room',
+        'cover'    => 'journal-website-speed',
         'body'     => [
             ['h2', 'Every second costs you'],
             ['p', 'Visitors leave slow pages before they read a word, and Google notices. Speed shapes trust, rankings and sales, so it is a design decision, not just a developer task.'],
@@ -48,7 +48,7 @@ return [
         'date'     => '2026-06-11',
         'read'     => '5 min',
         'summary'  => 'Spending is easy. Knowing what works is the hard part.',
-        'cover'    => 'prism',
+        'cover'    => 'journal-ads-strategy',
         'body'     => [
             ['h2', 'Likes don’t pay the bills'],
             ['p', 'Most businesses post often and boost at random. The likes come in but the leads don’t, because nothing ties the content to a goal.'],
@@ -65,7 +65,7 @@ return [
         'date'     => '2026-04-27',
         'read'     => '7 min',
         'summary'  => 'Our brand development process, from the first workshop to guidelines your team can use.',
-        'cover'    => 'desk-gadgets',
+        'cover'    => 'journal-brand-identity',
         'body'     => [
             ['h2', 'Strategy first'],
             ['p', 'We start with who you serve, what you stand for and why customers should pick you over the rest.'],

@@ -9,7 +9,7 @@
  * "features" [title, text] cards under "What's included"
  * "steps"    [time, name, text] cards that stack while scrolling
  * "work"     project slugs from projects.php
- * "gallery"  two photos from assets/images (without .jpg)
+ * "gallery"  two photos from assets/images (without .webp)
  */
 
 return [

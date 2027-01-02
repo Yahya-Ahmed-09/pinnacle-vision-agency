@@ -20,9 +20,9 @@ return [
 
     'language' => 'en_US',
 
-    // Photo shown when a link is shared: file in assets/images without .jpg, best at 1200 x 630.
+    // Photo shown when a link is shared: file in assets/images without .webp, best at 1200 x 630.
     // Projects and articles use their own cover.
-    'share_image' => 'share',
+    'share_image' => 'og-social-card',
 
     'pages' => [
         'index.php' => [

@@ -85,32 +85,32 @@ function asset(string $path): string
 
 /**
  * Responsive <img> from assets/images. Smaller copies are named
- * "name-512.jpg", "name-1024.jpg" and so on, and are picked up automatically.
+ * "name-512.webp", "name-1024.webp" and so on (400-2048), and are picked up automatically.
  */
 function image(string $name, string $alt = '', string $sizes = '100vw', bool $lazy = true, string $class = ''): string
 {
     static $cache = [];
 
     $dir = __DIR__ . '/../assets/images/';
-    if (!is_file($dir . $name . '.jpg')) {
+    if (!is_file($dir . $name . '.webp')) {
         $name = site('placeholder_image'); // the real image has not been uploaded yet
     }
 
     if (!isset($cache[$name])) {
-        [$width, $height] = getimagesize($dir . $name . '.jpg');
+        [$width, $height] = getimagesize($dir . $name . '.webp');
         $srcset = [];
-        foreach ([512, 683, 768, 772, 1024, 2048] as $w) {
-            if (is_file("$dir$name-$w.jpg")) {
-                $srcset[] = "assets/images/$name-$w.jpg {$w}w";
+        foreach ([400, 512, 600, 683, 700, 768, 772, 800, 900, 1024, 1200, 1400, 2048] as $w) {
+            if (is_file("$dir$name-$w.webp")) {
+                $srcset[] = "assets/images/$name-$w.webp {$w}w";
             }
         }
-        $srcset[] = "assets/images/$name.jpg {$width}w";
+        $srcset[] = "assets/images/$name.webp {$width}w";
         $cache[$name] = [$width, $height, implode(', ', $srcset)];
     }
     [$width, $height, $srcset] = $cache[$name];
 
     return sprintf(
-        '<img src="assets/images/%s.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s%s draggable="false">',
+        '<img src="assets/images/%s.webp" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s%s draggable="false">',
         $name, $srcset, e($sizes), $width, $height, e($alt),
         $lazy ? ' loading="lazy"' : '',
         $class ? ' class="' . $class . '"' : ''

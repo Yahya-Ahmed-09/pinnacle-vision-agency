@@ -1,4 +1,4 @@
-<?php /** One package card. Vars: $plan (time, name, price, text, best, plus, list, featured), $i (position, for the reveal delay) */ ?>
+<?php /** One package card. Vars: $plan (time, name, price, text, best, plus, list, featured), $service (service name, for the quote link), $i (position, for the reveal delay) */ ?>
 <div class="plan<?= !empty($plan['featured']) ? ' plan-featured' : '' ?>" data-reveal style="--reveal-y: 30px; --reveal-delay: <?= ($i ?? 0) * 80 ?>ms">
     <div class="plan-top">
         <p class="label"><?= e($plan['time']) ?></p>
@@ -16,5 +16,9 @@
             <li class="body"><span aria-hidden="true">✳</span><?= e($line) ?></li>
 <?php endforeach ?>
         </ul>
+<?php partial('button', [
+    'href'  => 'contact.php?' . http_build_query(['service' => $service ?? '', 'package' => $plan['name']]) . '#form',
+    'label' => 'Get a quote',
+]) ?>
     </div>
 </div>

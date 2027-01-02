@@ -15,7 +15,7 @@ return [
     'logo' => 'assets/images/White-Landscape-Logo.webp',                   // e.g. 'assets/images/logo.svg'; empty = the name as text. Shown in dark mode.
     'logo_light' => 'assets/images/Dark-Landscape-Logo.webp',              // dark version of the logo for light mode; empty = 'logo' in both modes
     'favicon' => 'assets/images/favicon.webp',                // e.g. 'assets/images/favicon.png'; empty = first letter on the accent colour
-    'placeholder_image' => 'studio-desk',                     // shown wherever an image from /data is not uploaded yet (assets/images/<name>.jpg)
+    'placeholder_image' => 'studio-desk',                     // shown wherever an image from /data is not uploaded yet (assets/images/<name>.webp)
 
     /* ---------- Colours ---------- */
 

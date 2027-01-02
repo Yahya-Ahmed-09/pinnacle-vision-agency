@@ -13,5 +13,5 @@ return [
     'sent'    => 'Thank you — your message has been sent.',
 
     'info'  => ['business' => 'New business', 'studio' => 'Office — {city}', 'press' => 'Press & careers'],
-    'image' => 'studio-desk',
+    'image' => 'contact-studio',
 ];

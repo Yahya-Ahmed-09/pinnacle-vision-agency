@@ -7,7 +7,7 @@ return [
 
     'hero' => [
         'lines'        => ["PINNACLE", "VISION©"], // giant title: empty = brand name, or your own two lines ['LEFT', 'RIGHT']
-        'image'        => 'hero-stairs',
+        'image'        => 'home-hero', // hero image (needs name-1920.webp)
         'top_left'     => '(Index) US web design agency',
         'bottom_left'  => '39.8283° N, 98.5795° W', // geographic center of the contiguous US
         'bottom_right' => 'Scroll to open ↓',
@@ -34,7 +34,7 @@ return [
     ],
 
     'playground' => ['label' => '(04) Playground', 'text' => 'Move your cursor. Good design should feel alive.'],
-    // Photos that follow the cursor here and on the Studio page (needs name-512.jpg)
+    // Photos that follow the cursor here and on the Studio page (needs name-512.webp)
     'trail_images' => ['light-beams', 'pink-geometry', 'prism', 'shellhouse', 'glitch', 'glass', 'soft-machines', 'copper-lab'],
 
     'journal' => ['label' => '(05) Journal', 'title' => 'Notes from the agency', 'link' => ['journal.php', 'All articles ↗']],

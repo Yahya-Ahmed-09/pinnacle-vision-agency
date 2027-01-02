@@ -35,7 +35,7 @@ $service = [
     'summary'         => $content['seo_description'],
     'seo_title'       => $content['seo_title'],
     'seo_description' => $content['seo_description'],
-    'cover'           => $info['image'],
+    'cover'           => $info['hero_image'] ?? $info['image'],
     'faq'             => $content['faq'],
     'prices'          => array_map(fn ($plan) => (int) preg_replace('/\D/', '', $plan['price']), $group['plans']),
 ];
@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<div class="cover case-cover" data-parallax><?= image($info['image'], $info['name'], '100vw', false) ?></div>
+<div class="cover case-cover" data-parallax><?= image($info['hero_image'] ?? $info['image'], $info['name'], '100vw', false) ?></div>
 
 <div class="marquee service-marquee" data-marquee aria-label="<?= e(implode(', ', $content['keywords'])) ?>">
     <div class="marquee-track">
@@ -149,7 +149,7 @@ require __DIR__ . '/includes/header.php';
     <div class="container">
 <?php partial('section-head', ['label' => '(04) Packages', 'title' => "{$info['name']} packages", 'link' => ['services.php', 'All services & packages ↗']]) ?>
         <div class="plans">
-<?php foreach ($group['plans'] as $i => $plan) partial('plan-card', ['plan' => $plan, 'i' => $i]) ?>
+<?php foreach ($group['plans'] as $i => $plan) partial('plan-card', ['plan' => $plan, 'service' => $info['name'], 'i' => $i]) ?>
         </div>
 <?php if (!empty($group['note'])): ?>
         <p class="package-note body"><?= e($group['note']) ?></p>
